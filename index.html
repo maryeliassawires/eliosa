@@ -3,22 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eliosa Studio — Sacred Iconography, Kits & Fine Art</title>
-  <meta name="description" content="Eliosa Studio bridges ancient tradition and modern creativity. Explore hand-written traditional icons, approachable DIY kits, watercolor icons, and custom commissions.">
+  <title>Eliosa Studio — Sacred Iconography, Books, Kits &amp; Fine Art</title>
+  <meta name="description" content="Eliosa Studio bridges ancient tradition and modern creativity. Explore hand-written traditional icons, heirloom coloring books, the 2027 Coptic Daily Quiet Time Journal, DIY kits, and custom commissions.">
   <meta name="author" content="Mary Elias Sawires">
   
   <!-- OpenGraph / Social Sharing -->
-  <meta property="og:title" content="Eliosa Studio — Sacred Iconography, Kits & Fine Art">
-  <meta property="og:description" content="Making sacred art accessible to every home, child, and heart through traditional craftsmanship, prints, and approachable DIY kits.">
+  <meta property="og:title" content="Eliosa Studio — Sacred Iconography, Books, Kits &amp; Fine Art">
+  <meta property="og:description" content="Traditional hand-painted icons, DIY kits, heirloom Christian coloring books, and the 2027 Daily Quiet Time Journal — available at Barnes &amp; Noble.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/images/pantocrator_claybord_2024.jpg">
+
+  <!-- Structured Data: Books Catalog -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Book",
+        "name": "Peace in the Wild: Saints & Their Animal Companions",
+        "author": { "@type": "Organization", "name": "Eliosa Studio" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/EBook"],
+        "numberOfPages": 80,
+        "inLanguage": "en",
+        "isPartOf": { "@type": "BookSeries", "name": "Stillness in Color", "position": 1 }
+      },
+      {
+        "@type": "Book",
+        "name": "Ancient Sacred Icons: Mount Sinai & Saint Mary",
+        "author": { "@type": "Organization", "name": "Eliosa Studio" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/EBook"],
+        "numberOfPages": 28,
+        "inLanguage": "en",
+        "isPartOf": { "@type": "BookSeries", "name": "Stillness in Color", "position": 2 }
+      },
+      {
+        "@type": "Book",
+        "name": "Ancient Sacred Icons: Egypt, Italy & Byzantium",
+        "author": { "@type": "Organization", "name": "Eliosa Studio" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/EBook"],
+        "numberOfPages": 28,
+        "inLanguage": "en",
+        "isPartOf": { "@type": "BookSeries", "name": "Stillness in Color", "position": 3 }
+      },
+      {
+        "@type": "Book",
+        "name": "Starry Skies of Scripture: Swirling Sacred Stories from Genesis to Revelation",
+        "author": { "@type": "Organization", "name": "Eliosa Studio" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/EBook"],
+        "numberOfPages": 92,
+        "inLanguage": "en",
+        "isPartOf": { "@type": "BookSeries", "name": "Stillness in Color", "position": 4 },
+        "description": "35 Van Gogh-inspired chronological biblical coloring spreads from Genesis to Revelation with verbatim World English Bible (WEBU) Scripture, color reference paintings, and 600 DPI outlines."
+      },
+      {
+        "@type": "Book",
+        "name": "2027 Daily Quiet Time: Scripture, Saints & Reflection Journal",
+        "author": { "@type": "Organization", "name": "Eliosa Studio" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/EBook"],
+        "inLanguage": "en",
+        "description": "365-day Coptic Orthodox devotional journal (1743-1744 AM) with WEBU Scripture readings, Synaxarium saints, and thematic Church Fathers sayings."
+      }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261012">
+  <link rel="stylesheet" href="styles.css?v=20261207">
   <link rel="icon" type="image/png" href="assets/images/logo_emblem.png">
 </head>
 <body>
@@ -41,6 +95,7 @@
         <ul class="nav-menu" id="navMenu">
           <li><a href="#home" class="nav-link">Welcome</a></li>
           <li><a href="#mission" class="nav-link">Our Mission</a></li>
+          <li><a href="#books" class="nav-link">Books</a></li>
           <li><a href="#create" class="nav-link">Create & Kits</a></li>
           <li><a href="#gallery" class="nav-link">Collect & Gallery</a></li>
           <li><a href="#process" class="nav-link">Sketches & Process</a></li>
@@ -85,18 +140,22 @@
           </div>
 
           <!-- Quick Pathways -->
-          <div class="hero-pathways">
+          <div class="hero-pathways hero-pathways--four">
+            <a href="#books" class="pathway-card pathway-card--highlight">
+              <span class="pathway-label">New on B&amp;N</span>
+              <span class="pathway-name">Books &amp; 2027 Journal</span>
+            </a>
             <a href="#create" class="pathway-card">
               <span class="pathway-label">I want to paint</span>
-              <span class="pathway-name">Kits & Supplies</span>
+              <span class="pathway-name">Kits &amp; Supplies</span>
             </a>
             <a href="#gallery" class="pathway-card">
               <span class="pathway-label">I want to buy</span>
-              <span class="pathway-name">Finished Art & Prints</span>
+              <span class="pathway-name">Finished Art &amp; Prints</span>
             </a>
             <a href="#contact" class="pathway-card">
               <span class="pathway-label">Connect</span>
-              <span class="pathway-name">Commissions & Events</span>
+              <span class="pathway-name">Commissions &amp; Events</span>
             </a>
           </div>
         </div>
@@ -143,6 +202,257 @@
             <div class="pillar-icon">&#9825;</div>
             <h3 class="pillar-title">Community & Events</h3>
             <p class="pillar-desc">Fostering fellowship through church workshops, travel activity packs, school retreats, and bespoke commissions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         BOOKS & 2027 JOURNAL (NEW RELEASES AT BARNES & NOBLE)
+         ========================================================================== -->
+    <section class="books-section" id="books">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-badge">Paperback &bull; NOOK eBook &bull; Direct Digital Downloads</span>
+          <h2 class="section-title">Books &amp; 2027 Quiet Time Journal</h2>
+          <p class="section-subtitle">
+            Heirloom full-color devotional coloring books and a 365-day Coptic Orthodox Scripture journal&mdash;created to bring screen-free stillness, history, and prayer into your home. Order printed editions at Barnes &amp; Noble or download instant print-at-home &amp; iPad PDF bundles direct from Eliosa Studio.
+          </p>
+        </div>
+
+        <div class="books-grid">
+          <!-- Book 1 -->
+          <article class="book-card book-card--indigo" id="bookPeaceInTheWild">
+            <div class="book-cover-stage">
+              <img src="assets/images/books/book1_peace_in_the_wild.jpg" alt="Cover of Peace in the Wild: Saints and Their Animal Companions coloring book by Eliosa Studio" class="book-cover-img" loading="lazy">
+            </div>
+            <div class="book-card-body">
+              <span class="book-series-tag">Stillness in Color &bull; Book 1</span>
+              <h3 class="book-card-title">Peace in the Wild</h3>
+              <p class="book-card-subtitle">Saints &amp; Their Animal Companions</p>
+              <p class="book-card-desc">
+                30 beloved saints across Orthodox, Coptic, Celtic &amp; Catholic traditions paired with luminous full-color reference paintings, verified stories, Feast Days &amp; crisp 600 DPI outlines.
+              </p>
+              <ul class="book-meta-list">
+                <li>8&Prime; &times; 10&Prime; Full-Color Paperback (80p, 70 lb)</li>
+                <li>Fixed-Layout NOOK eBook Edition</li>
+                <li>Instant PDF Bundle: Full 81p + US Letter &amp; A4</li>
+              </ul>
+              <div class="book-card-actions">
+                <a class="book-btn-digital" id="digitalBook1Btn" data-digital-product="book1" data-product-name="Peace in the Wild — Digital PDF Bundle (Book 1)" data-product-price="$12.99" href="#contact">Instant PDF Download &mdash; $12.99</a>
+                <a class="book-btn-primary" id="buyBook1Btn" data-bn-book="book1" href="https://www.barnesandnoble.com/s/%22Peace+in+the+Wild%22+%22Eliosa+Studio%22" target="_blank" rel="noopener">Find at Barnes &amp; Noble &#8599;</a>
+                <button type="button" class="book-btn-secondary btn-inquire" data-artwork="Bulk Order: Peace in the Wild (Book 1)">Parish / Group Order</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Book 2 -->
+          <article class="book-card book-card--burgundy" id="bookSinaiMary">
+            <div class="book-cover-stage">
+              <img src="assets/images/books/book2_mount_sinai_saint_mary.jpg" alt="Cover of Ancient Sacred Icons: Mount Sinai and Saint Mary coloring book by Eliosa Studio" class="book-cover-img" loading="lazy">
+            </div>
+            <div class="book-card-body">
+              <span class="book-series-tag">Stillness in Color &bull; Book 2</span>
+              <h3 class="book-card-title">Ancient Sacred Icons</h3>
+              <p class="book-card-subtitle">Mount Sinai &amp; Saint Mary</p>
+              <p class="book-card-desc">
+                10 pre-12th-century masterpieces&mdash;including Sinai&rsquo;s 6th-c. asymmetrical <em>Christ Pantokrator</em> and 5 rare icons of St. Mary&mdash;with museum photos, restored studies, prayers &amp; outlines.
+              </p>
+              <ul class="book-meta-list">
+                <li>8&Prime; &times; 10&Prime; Full-Color Paperback (28p, 70 lb)</li>
+                <li>Fixed-Layout NOOK eBook Edition</li>
+                <li>Instant PDF Bundle: Full 29p + US Letter &amp; A4</li>
+              </ul>
+              <div class="book-card-actions">
+                <a class="book-btn-digital" id="digitalBook2Btn" data-digital-product="book2" data-product-name="Ancient Sacred Icons: Mount Sinai & Saint Mary — Digital PDF Bundle (Book 2)" data-product-price="$7.99" href="#contact">Instant PDF Download &mdash; $7.99</a>
+                <a class="book-btn-primary" id="buyBook2Btn" data-bn-book="book2" href="https://www.barnesandnoble.com/s/%22Mount+Sinai+%26+Saint+Mary%22+%22Eliosa+Studio%22" target="_blank" rel="noopener">Find at Barnes &amp; Noble &#8599;</a>
+                <button type="button" class="book-btn-secondary btn-inquire" data-artwork="Bulk Order: Ancient Sacred Icons — Mount Sinai & Saint Mary (Book 2)">Parish / Group Order</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Book 3 -->
+          <article class="book-card book-card--emerald" id="bookEgyptByzantium">
+            <div class="book-cover-stage">
+              <img src="assets/images/books/book3_egypt_italy_byzantium.jpg" alt="Cover of Ancient Sacred Icons: Egypt, Italy and Byzantium coloring book by Eliosa Studio" class="book-cover-img" loading="lazy">
+            </div>
+            <div class="book-card-body">
+              <span class="book-series-tag">Stillness in Color &bull; Book 3</span>
+              <h3 class="book-card-title">Ancient Sacred Icons</h3>
+              <p class="book-card-subtitle">Egypt, Italy &amp; Byzantium</p>
+              <p class="book-card-desc">
+                10 first-millennium treasures from Bawit&rsquo;s Coptic <em>&ldquo;Icon of Friendship&rdquo;</em> and St. Nicholas of Myra to Ravenna mosaics, Hagia Sophia, Venice&rsquo;s Archangel Michael &amp; Kyiv.
+              </p>
+              <ul class="book-meta-list">
+                <li>8&Prime; &times; 10&Prime; Full-Color Paperback (28p, 70 lb)</li>
+                <li>Fixed-Layout NOOK eBook Edition</li>
+                <li>Instant PDF Bundle: Full 29p + US Letter &amp; A4</li>
+              </ul>
+              <div class="book-card-actions">
+                <a class="book-btn-digital" id="digitalBook3Btn" data-digital-product="book3" data-product-name="Ancient Sacred Icons: Egypt, Italy & Byzantium — Digital PDF Bundle (Book 3)" data-product-price="$7.99" href="#contact">Instant PDF Download &mdash; $7.99</a>
+                <a class="book-btn-primary" id="buyBook3Btn" data-bn-book="book3" href="https://www.barnesandnoble.com/s/%22Egypt%2C+Italy+%26+Byzantium%22+%22Eliosa+Studio%22" target="_blank" rel="noopener">Find at Barnes &amp; Noble &#8599;</a>
+                <button type="button" class="book-btn-secondary btn-inquire" data-artwork="Bulk Order: Ancient Sacred Icons — Egypt, Italy & Byzantium (Book 3)">Parish / Group Order</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2027 Quiet Time Journal -->
+          <article class="book-card book-card--sage" id="bookQuietTime2027">
+            <div class="book-cover-stage">
+              <img src="assets/images/books/book4_2027_daily_quiet_time.jpg" alt="Cover of 2027 Daily Quiet Time: Scripture, Saints and Reflection Journal by Eliosa Studio" class="book-cover-img book-cover-img--framed" loading="lazy">
+            </div>
+            <div class="book-card-body">
+              <span class="book-series-tag">Coptic Years 1743&ndash;1744 AM</span>
+              <h3 class="book-card-title">2027 Daily Quiet Time</h3>
+              <p class="book-card-subtitle">Scripture, Saints &amp; Reflection Journal</p>
+              <p class="book-card-desc">
+                365 full WEBU Bible readings, exact 2027 Coptic calendar &amp; Synaxarium (28 Feasts &amp; Fasts), 365 sayings from 55 Church Fathers &amp; Desert Mothers, plus 12 hand-drawn coloring dividers.
+              </p>
+              <ul class="book-meta-list">
+                <li>6&Prime; &times; 9&Prime; Paperback &amp; NOOK eBook</li>
+                <li>417p Hyperlinked GoodNotes / iPad PDF</li>
+                <li>Printable US Letter + 13 Coloring Pages</li>
+              </ul>
+              <div class="book-card-actions">
+                <a class="book-btn-digital" id="digitalBook4Btn" data-digital-product="book4" data-product-name="2027 Daily Quiet Time Journal — Digital iPad & Printable Bundle" data-product-price="$17.99" href="#contact">Instant PDF Download &mdash; $17.99</a>
+                <a class="book-btn-primary" id="buyBook4Btn" data-bn-book="book4" href="https://www.barnesandnoble.com/s/%222027+Daily+Quiet+Time%22+Coptic" target="_blank" rel="noopener">Find at Barnes &amp; Noble &#8599;</a>
+                <button type="button" class="book-btn-secondary btn-inquire" data-artwork="Bulk Order: 2027 Daily Quiet Time Journal (Book 4)">Parish / Group Order</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Direct Digital Download Value Bundles (Zero Marketplace Fees) -->
+        <div class="bundles-section" id="digital-bundles">
+          <div class="bundles-header">
+            <span class="section-badge">Direct Digital Bundles &bull; Save Up to $12</span>
+            <h3 class="bundles-heading">Instant Print-at-Home &amp; GoodNotes Value Bundles</h3>
+            <p class="bundles-sub">
+              Purchase directly from Eliosa Studio via secure Payhip checkout (card, Apple Pay &amp; Google Pay). Immediately after payment, you receive a private, unique download link by email&mdash;unlimited personal reprints in both US Letter &amp; A4.
+            </p>
+          </div>
+
+          <div class="bundles-grid">
+            <!-- Bundle 1: 3-Book Stillness in Color Coloring Bundle -->
+            <article class="bundle-card" id="bundleStillness3">
+              <div class="bundle-thumb">
+                <img src="assets/images/books/bundle_3book_stillness_preview.jpg" alt="Preview of the 3-Book Stillness in Color Digital Coloring Bundle showing Books 1, 2, and 3" loading="lazy">
+                <span class="bundle-save-pill">Save $7</span>
+              </div>
+              <div class="bundle-body">
+                <span class="book-series-tag">Digital Coloring Collection &bull; 3 Books</span>
+                <h4 class="bundle-title">Stillness in Color: 3-Book Bundle</h4>
+                <p class="bundle-desc">
+                  All <strong>50 full-color reference paintings &amp; 300 DPI outlines</strong> from <em>Peace in the Wild</em>, <em>Mount Sinai &amp; Saint Mary</em>, and <em>Egypt, Italy &amp; Byzantium</em>&mdash;complete digital books plus US Letter &amp; A4 coloring packs (9 high-res PDFs).
+                </p>
+                <div class="bundle-price-row">
+                  <span class="bundle-price">$21.99</span>
+                  <span class="bundle-compare">$28.97 value</span>
+                  <span class="bundle-format-note">Instant PDFs &bull; US Letter &amp; A4</span>
+                </div>
+                <a class="book-btn-digital bundle-cta" id="digitalBundle3Btn" data-digital-product="bundle3" data-product-name="Stillness in Color: Complete 3-Book Digital Coloring Bundle" data-product-price="$21.99" href="#contact">Get 3-Book Digital Bundle &mdash; $21.99</a>
+              </div>
+            </article>
+
+            <!-- Bundle 2: Complete 4-Book Sanctuary Bundle -->
+            <article class="bundle-card bundle-card--featured" id="bundleSanctuary4">
+              <div class="bundle-thumb">
+                <img src="assets/images/books/bundle_4book_sanctuary_preview.jpg" alt="Preview of the Complete 4-Book Digital Sanctuary Bundle combining 3 coloring books and the 2027 Daily Quiet Time Journal" loading="lazy">
+                <span class="bundle-save-pill bundle-save-pill--gold">Best Value &bull; Save $12</span>
+              </div>
+              <div class="bundle-body">
+                <span class="book-series-tag">Complete Studio Library &bull; 13 PDFs</span>
+                <h4 class="bundle-title">Complete 4-Book Sanctuary Bundle</h4>
+                <p class="bundle-desc">
+                  Every coloring book in Books 1&ndash;3 <strong>plus</strong> the 417-page <em>2027 Daily Quiet Time Journal</em> (<strong>7,363 hyperlinked GoodNotes/iPad tabs</strong> + printable edition). 63 coloring pages &amp; 365 daily WEBU readings across 13 full-res PDFs.
+                </p>
+                <div class="bundle-price-row">
+                  <span class="bundle-price">$34.99</span>
+                  <span class="bundle-compare">$46.96 value</span>
+                  <span class="bundle-format-note">Instant Downloads &bull; 13 PDFs</span>
+                </div>
+                <a class="book-btn-digital bundle-cta" id="digitalBundle4Btn" data-digital-product="bundle4" data-product-name="Complete 4-Book Digital Sanctuary Bundle (13 PDFs)" data-product-price="$34.99" href="#contact">Get Complete 4-Book Bundle &mdash; $34.99</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="bundles-trust-note" id="digitalCheckoutNote">
+            &#128274; Direct personal-use license &bull; Unique PDF-stamped download links &bull; Promo codes accepted at checkout &bull; No physical item shipped &bull; Need help downloading? <a href="#contactForm" class="books-inline-link">Send us a message</a>.
+          </p>
+        </div>
+
+        <!-- New Release Spotlight: Starry Skies of Scripture (Stillness in Color • Book 4) -->
+        <article class="starry-spotlight" id="bookStarrySkies">
+          <div class="starry-spotlight-visuals">
+            <img src="assets/images/books/book_starry_skies_of_scripture.jpg" alt="Cover of Starry Skies of Scripture: Swirling Sacred Stories from Genesis to Revelation (Stillness in Color Book 4) by Eliosa Studio" class="starry-cover-img" loading="lazy">
+            <figure class="starry-spread-thumb">
+              <img src="assets/images/books/starry_skies_spread_preview.jpg" alt="Inside spread preview of Plate 01 The Cherub and the Tree of Life showing painted Van Gogh color reference, WEBU Scripture, and matching black-and-white outline" loading="lazy">
+              <figcaption>Inside Preview &bull; Plate 01: The Cherub &amp; the Tree of Life (Genesis 3:24)</figcaption>
+            </figure>
+          </div>
+          <div class="starry-spotlight-content">
+            <span class="starry-badge">New Release &bull; Stillness in Color &bull; Book 4</span>
+            <h3 class="starry-title">Starry Skies of Scripture</h3>
+            <p class="starry-subtitle">Swirling Sacred Stories from Genesis to Revelation &mdash; Remastered Flagship Edition</p>
+            <p class="starry-desc">
+              A complete museum-grade reimagining of our original Van Gogh&ndash;inspired biblical coloring book. Journey chronologically across <strong>35 freshly illustrated portrait spreads</strong>&mdash;from the Tree of Life in Eden to Saint John on Patmos&mdash;framed inside uniform starlight-and-olive-leaf borders.
+            </p>
+            <ul class="starry-feature-list">
+              <li><strong>35 Painted Van Gogh Color References (500 DPI)</strong> paired 1-to-1 with <strong>600 DPI open-line outlines</strong></li>
+              <li><strong>Verbatim WEBU Scripture</strong> (World English Bible, Public Domain), devotional stories &amp; quiet prayers</li>
+              <li><strong>92 Full-Color Pages (8&Prime; &times; 10&Prime;)</strong> &bull; 6 Chronological Chapters, Palette Swatches &amp; Scripture Index</li>
+              <li><strong>Instant PDF Bundle ($14.99):</strong> Full 93p Color Book + 35 US Letter &amp; A4 Outlines &bull; Paperback &amp; NOOK coming soon</li>
+            </ul>
+            <div class="starry-actions">
+              <a class="starry-btn-gold" id="digitalBook5Btn" data-digital-product="book5" data-product-name="Starry Skies of Scripture — Digital PDF Bundle (Book 4)" data-product-price="$14.99" href="#contact">Instant PDF Download &mdash; $14.99</a>
+              <button type="button" class="starry-btn-ghost btn-inquire" id="notifyStarrySkiesBtn" data-artwork="Launch Notify / Early Access: Starry Skies of Scripture (Book 4 — Paperback & NOOK Edition)">Notify for Paperback &#9733;</button>
+              <a class="starry-btn-ghost" href="#productColoringBook">Classic 1st Edition</a>
+            </div>
+          </div>
+        </article>
+
+        <p class="books-parish-note">
+          Ordering 10+ copies for a parish bookstore, Sunday School servants, or retreat? <a href="#contact" class="books-inline-link">Request bulk &amp; wholesale pricing</a> via our inquiry form. Also see our classic <a href="#productColoringBook" class="books-inline-link">Sacred Art Coloring Book</a> below.
+        </p>
+
+        <!-- Free 10-Page Sample Pack Lead Magnet -->
+        <div class="sample-pack-banner" id="free-sample">
+          <div class="sample-pack-visual">
+            <img src="assets/images/books/sample_pack_preview.jpg" alt="Preview of The Quiet Sanctuary Free 10-Page Sample Pack PDF showing fanned coloring pages and the Jan 7 Nativity journal entry" loading="lazy">
+          </div>
+          <div class="sample-pack-content">
+            <span class="sample-pack-badge">Free 10-Page PDF Download</span>
+            <h3 class="sample-pack-title">The Quiet Sanctuary Sample Pack</h3>
+            <p class="sample-pack-desc">
+              Try all four books before you buy. Pour a warm cup of tea and enjoy ten screen-free pages curated from our newest Barnes &amp; Noble releases:
+            </p>
+            <ul class="sample-pack-list">
+              <li><strong>3 Full-Color Reference &amp; Story Pages</strong> (St. Gerasimus, Sinai Pantokrator &amp; Abbot Menas)</li>
+              <li><strong>3 Ink-Saving B&amp;W Coloring Outlines</strong> (print on cardstock or import into Procreate/GoodNotes)</li>
+              <li><strong>1 Complete 2027 Quiet Time Entry</strong> (Jan 7 Feast of the Nativity &bull; Matthew 2:1&ndash;12)</li>
+              <li><strong>Home Printing &amp; Medium Guide</strong> with clickable Table of Contents</li>
+            </ul>
+
+            <form id="samplePackForm" class="sample-pack-form" novalidate>
+              <div class="sample-form-row">
+                <input type="text" id="sampleName" class="sample-input" placeholder="Your first name" aria-label="Your first name" autocomplete="given-name" required>
+                <input type="email" id="sampleEmail" class="sample-input" placeholder="you@example.com" aria-label="Your email address" autocomplete="email" required>
+              </div>
+              <button type="submit" class="btn-primary sample-submit-btn" id="sampleSubmitBtn">
+                Get Free 10-Page Sample Pack &#8595;
+              </button>
+              <p class="sample-privacy-note">
+                Occasional new-book &amp; feast-season updates from Eliosa Studio. No spam ever.
+                <a href="assets/downloads/Eliosa_Studio_Quiet_Sanctuary_Sample_Pack_10p.pdf" download="Eliosa_Studio_Quiet_Sanctuary_Sample_Pack_10p.pdf" class="sample-direct-link" id="sampleDirectDownloadLink">Direct PDF download (4.05 MB) &#8595;</a>
+              </p>
+            </form>
+
+            <div id="samplePackSuccess" class="sample-pack-success" style="display: none;" role="status" aria-live="polite">
+              <p><strong>Thank you! Your sample pack is ready.</strong></p>
+              <a href="assets/downloads/Eliosa_Studio_Quiet_Sanctuary_Sample_Pack_10p.pdf" download="Eliosa_Studio_Quiet_Sanctuary_Sample_Pack_10p.pdf" class="btn-primary" id="sampleSuccessDownloadBtn">
+                Download Sample Pack PDF (10 Pages) &#8595;
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -644,8 +954,8 @@
               <div class="contact-item">
                 <div class="contact-icon-bubble">&#9993;</div>
                 <div>
-                  <div style="font-weight: 600; font-size: 0.95rem;">Direct Inquiry Email</div>
-                  <a href="mailto:eliosastudio@gmail.com" style="color: var(--gold-dark); font-size: 0.88rem; text-decoration: underline;">eliosastudio@gmail.com</a>
+                  <div style="font-weight: 600; font-size: 0.95rem;">Direct Inquiry</div>
+                  <a href="#contactForm" style="color: var(--gold-dark); font-size: 0.88rem; text-decoration: underline;">Send a message via our form</a>
                 </div>
               </div>
               <div class="contact-item">
@@ -764,9 +1074,10 @@
           <ul class="footer-nav">
             <li><a href="#home">Welcome</a></li>
             <li><a href="#mission">Our Mission</a></li>
-            <li><a href="#create">Create & Kits</a></li>
-            <li><a href="#gallery">Gallery & Works</a></li>
-            <li><a href="#process">Sketches & Process</a></li>
+            <li><a href="#books">Books &amp; 2027 Journal</a></li>
+            <li><a href="#create">Create &amp; Kits</a></li>
+            <li><a href="#gallery">Gallery &amp; Works</a></li>
+            <li><a href="#process">Sketches &amp; Process</a></li>
             <li><a href="#craft">Traditional Craft</a></li>
           </ul>
         </div>
@@ -774,17 +1085,18 @@
         <div class="footer-col">
           <h5>Offerings</h5>
           <ul class="footer-nav">
-            <li><a href="#create">Pre-Printed Canvas Icons</a></li>
-            <li><a href="#create">Watercolor Travel Kits</a></li>
-            <li><a href="#create">Sacred Art Coloring Books</a></li>
+            <li><a href="#books">Stillness in Color Series</a></li>
+            <li><a href="#bookQuietTime2027">2027 Daily Quiet Time Journal</a></li>
+            <li><a href="#free-sample">Free 10-Page Sample Pack</a></li>
+            <li><a href="#create">Pre-Printed Canvas &amp; Travel Kits</a></li>
             <li><a href="#gallery">Original Egg Tempera Icons</a></li>
-            <li><a href="#contact">Parish & School Workshops</a></li>
+            <li><a href="#contact">Parish &amp; School Workshops</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; <span id="currentYear">2026</span> Eliosa Studio &bull; Mary Elias Sawires. All Rights Reserved.</div>
+        <div>&copy; <span id="currentYear">2026</span> Eliosa Studio, a division of California Integrative Pharmacy Care PC &bull; Mary Elias Sawires. All Rights Reserved.</div>
         <div>Create &bull; Collect &bull; Connect</div>
       </div>
     </div>
@@ -812,6 +1124,6 @@
   <!-- Toast Notification -->
   <div class="toast-msg" id="toastMsg"></div>
 
-  <script src="script.js?v=20261012"></script>
+  <script src="script.js?v=20261207"></script>
 </body>
 </html>

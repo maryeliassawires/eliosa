@@ -2,3 +2,14 @@
 Thumbs.db
 *.log
 .venv/
+_site/
+node_modules/
+
+# Keep large print/ebook production kits & local marketing assets out of GitHub Pages repo
+READY_TO_PUBLISH_EBOOKS_AND_ETSY/
+READY_TO_PUBLISH_Stillness_in_Color/
+MARKETING_BN_SOCIAL_CAMPAIGN/
+ancient-icons-coloring-book/
+saints-coloring-book/
+starry-skies-coloring-book/
+ebook_tools/

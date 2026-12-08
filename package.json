@@ -1,0 +1,10 @@
+{
+  "name": "eliosa-studio-site",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Eliosa Studio static website (eliosastudio.com)",
+  "scripts": {
+    "test": "node --test tests/site.test.mjs",
+    "check:js": "node --check script.js"
+  }
+}

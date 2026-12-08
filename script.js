@@ -2,6 +2,23 @@
  * Eliosa Studio — Interactive Functionality
  */
 
+/**
+ * Direct Payhip Checkout Links for Instant Digital Downloads (eliosastudio.com).
+ * Paste each live `https://payhip.com/b/...` URL below after creating each product/bundle
+ * in Payhip (PDF stamping + unique download-limited links + auto EU/UK VAT via Stripe).
+ * NEVER paste private Google Drive download URLs or static redirects in this public file.
+ * Any empty slot gracefully routes visitors to the pre-filled Direct Digital Order form.
+ */
+const DIGITAL_STORE_LINKS = {
+  book1: '',   // Peace in the Wild — $12.99
+  book2: '',   // Mount Sinai & Saint Mary — $7.99
+  book3: '',   // Egypt, Italy & Byzantium — $7.99
+  book4: '',   // 2027 Daily Quiet Time Journal — $17.99
+  book5: '',   // Starry Skies of Scripture (Book 4) — $14.99
+  bundle3: '', // 3-Book Stillness in Color Bundle — $21.99
+  bundle4: '', // Complete 4-Book Sanctuary Bundle — $34.99
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Sticky Navigation on Scroll
   const header = document.querySelector('.site-header');
@@ -146,16 +163,55 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) contactForm.style.display = 'block';
 
     if (interestSelect) {
-      interestSelect.value = 'Sacred Icons or Prints';
+      const lower = artworkName.toLowerCase();
+      if (lower.includes('bulk order') || lower.includes('book') || lower.includes('journal') || lower.includes('kit') || lower.includes('digital') || lower.includes('bundle') || lower.includes('launch notify')) {
+        interestSelect.value = 'Painting Kits.';
+      } else {
+        interestSelect.value = 'Sacred Icons or Prints';
+      }
     }
     if (messageField) {
-      messageField.value = `Hello Eliosa Studio,\n\nI am interested in acquiring or learning more about: "${artworkName}". Please let me know availability and pricing options.`;
+      const lowerName = artworkName.toLowerCase();
+      if (lowerName.includes('bulk order')) {
+        messageField.value = `Hello Eliosa Studio,\n\nI would like to request parish, bookstore, or group bulk pricing for: "${artworkName}".\nEstimated quantity:\nDate needed:`;
+      } else if (lowerName.includes('launch notify')) {
+        messageField.value = `Hello Eliosa Studio,\n\nPlease notify me as soon as "${artworkName}" is released!`;
+      } else if (lowerName.includes('digital') || lowerName.includes('bundle')) {
+        messageField.value = `Hello Eliosa Studio,\n\nI would like to purchase the instant digital download for: "${artworkName}". Please send me the direct Payhip checkout & download link!`;
+      } else {
+        messageField.value = `Hello Eliosa Studio,\n\nI am interested in acquiring or learning more about: "${artworkName}". Please let me know availability and pricing options.`;
+      }
     }
 
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' });
     }
   }
+
+  // 5b. Direct Digital Download Buttons (Payhip checkout links w/ graceful inquiry fallback)
+  const PAYHIP_URL_RE = /^https:\/\/payhip\.com\/(b|order)\/[A-Za-z0-9_-]+\/?$/i;
+  document.querySelectorAll('[data-digital-product]').forEach(btn => {
+    const key = btn.getAttribute('data-digital-product');
+    const name = btn.getAttribute('data-product-name') || 'Eliosa Studio Digital Bundle';
+    const price = btn.getAttribute('data-product-price') || '';
+    const liveUrl = (key && typeof DIGITAL_STORE_LINKS[key] === 'string') ? DIGITAL_STORE_LINKS[key].trim() : '';
+
+    if (liveUrl && PAYHIP_URL_RE.test(liveUrl)) {
+      btn.setAttribute('href', liveUrl);
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener noreferrer');
+      btn.setAttribute('data-checkout-state', 'live');
+    } else {
+      btn.setAttribute('href', '#contact');
+      btn.setAttribute('data-checkout-state', 'request');
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const label = price ? `${name} (${price})` : name;
+        openContactWithArtwork(label);
+        showToast('Direct checkout link coming right up — submit your email below for an instant Payhip link!');
+      });
+    }
+  });
 
   // 6. Contact Form Submission (Google Forms Reliable Integration)
   const contactForm = document.getElementById('contactForm');
@@ -233,6 +289,77 @@ document.addEventListener('DOMContentLoaded', () => {
       if (formSuccessMessage) formSuccessMessage.style.display = 'none';
       if (contactForm) contactForm.style.display = 'block';
     });
+  }
+
+  // 7. Free 10-Page Quiet Sanctuary Sample Pack Capture & Download
+  const samplePackForm = document.getElementById('samplePackForm');
+  const samplePackSuccess = document.getElementById('samplePackSuccess');
+  const sampleSubmitBtn = document.getElementById('sampleSubmitBtn');
+  const SAMPLE_PDF_PATH = 'assets/downloads/Eliosa_Studio_Quiet_Sanctuary_Sample_Pack_10p.pdf';
+
+  if (samplePackForm) {
+    samplePackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('sampleName');
+      const emailInput = document.getElementById('sampleEmail');
+      const firstName = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+
+      if (!firstName || !email || !email.includes('@')) {
+        if (nameInput && !firstName) nameInput.focus();
+        else if (emailInput) emailInput.focus();
+        showToast('Please enter your first name and a valid email address.');
+        return;
+      }
+
+      if (sampleSubmitBtn) {
+        sampleSubmitBtn.disabled = true;
+        sampleSubmitBtn.innerText = 'Preparing Your PDF...';
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('emailAddress', email);
+        formData.append('entry.1545196568', firstName);
+        formData.append('entry.1322933981', email);
+        formData.append('entry.1661348622', 'Painting Kits.');
+        formData.append('entry.1783411280', '[FREE SAMPLE PACK] Subscriber downloaded The Quiet Sanctuary 10-Page Sample Pack PDF.');
+        formData.append('fvv', '1');
+        formData.append('pageHistory', '0');
+
+        fetch(GOOGLE_FORM_ACTION_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        }).catch((err) => {
+          console.warn('Sample pack signup notification:', err);
+        });
+      } catch (err) {
+        console.warn('Sample pack signup fallback:', err);
+      }
+
+      setTimeout(() => {
+        samplePackForm.style.display = 'none';
+        if (samplePackSuccess) {
+          samplePackSuccess.style.display = 'flex';
+        }
+        // Trigger direct PDF download
+        const dl = document.createElement('a');
+        dl.href = SAMPLE_PDF_PATH;
+        dl.download = 'Eliosa_Studio_Quiet_Sanctuary_Sample_Pack_10p.pdf';
+        document.body.appendChild(dl);
+        dl.click();
+        dl.remove();
+        showToast('Your free 10-page Sample Pack PDF download has started!');
+      }, 300);
+    });
+  }
+
+  // 8. Dynamic Footer Year
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    const yr = new Date().getFullYear();
+    if (yr >= 2026) yearEl.textContent = String(yr);
   }
 
   function showToast(text) {
