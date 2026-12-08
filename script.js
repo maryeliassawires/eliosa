@@ -10,13 +10,13 @@
  * Any empty slot gracefully routes visitors to the pre-filled Direct Digital Order form.
  */
 const DIGITAL_STORE_LINKS = {
-  book1: '',   // Peace in the Wild — $12.99
-  book2: '',   // Mount Sinai & Saint Mary — $7.99
-  book3: '',   // Egypt, Italy & Byzantium — $7.99
-  book4: '',   // 2027 Daily Quiet Time Journal — $17.99
-  book5: '',   // Starry Skies of Scripture (Book 4) — $14.99
-  bundle3: '', // 3-Book Stillness in Color Bundle — $21.99
-  bundle4: '', // Complete 4-Book Sanctuary Bundle — $34.99
+  book1: 'https://payhip.com/b/yDAna',   // Peace in the Wild — $12.99
+  book2: 'https://payhip.com/b/BFfG0',   // Mount Sinai & Saint Mary — $7.99
+  book3: 'https://payhip.com/b/aZ2k9',   // Egypt, Italy & Byzantium — $7.99
+  book4: 'https://payhip.com/b/Y8lpr',   // 2027 Daily Quiet Time Journal — $17.99
+  book5: 'https://payhip.com/b/dRysP',   // Starry Skies of Scripture (Book 4) — $14.99
+  bundle3: 'https://payhip.com/b/wEVt2', // 3-Book Stillness in Color Bundle — $21.99
+  bundle4: 'https://payhip.com/b/RahUA', // Complete 4-Book Sanctuary Bundle — $34.99
 };
 
 document.addEventListener('DOMContentLoaded', () => {

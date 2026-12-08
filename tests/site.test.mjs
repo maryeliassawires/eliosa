@@ -435,14 +435,14 @@ test('script.js behavioral flows work with synthetic test data (nav, inquiry pre
   assert.equal(legacyStripeBtn.getAttribute('href'), '#contact');
 });
 
-test('All 7 DIGITAL_STORE_LINKS slots exist and any configured Payhip URLs are valid and unique', () => {
+test('All 7 DIGITAL_STORE_LINKS slots are wired with valid unique Payhip URLs', () => {
   const expectedKeys = ['book1', 'book2', 'book3', 'book4', 'book5', 'bundle3', 'bundle4'];
   const urls = new Set();
   for (const key of expectedKeys) {
     const match = js.match(new RegExp(`${key}:\\s*'([^']*)'`));
     assert.ok(match, `DIGITAL_STORE_LINKS.${key} missing from script.js`);
     const url = match[1].trim();
-    if (!url) continue; // empty slot routes gracefully to pre-filled inquiry form
+    assert.ok(url.length > 0, `DIGITAL_STORE_LINKS.${key} must be wired to a live Payhip URL`);
     assert.match(
       url,
       /^https:\/\/payhip\.com\/(b|order)\/[A-Za-z0-9_-]+\/?$/i,
@@ -451,6 +451,7 @@ test('All 7 DIGITAL_STORE_LINKS slots exist and any configured Payhip URLs are v
     assert.equal(urls.has(url), false, `Duplicate Payhip link detected for ${key}: ${url}`);
     urls.add(url);
   }
+  assert.equal(urls.size, expectedKeys.length);
 });
 
 test('Site footer discloses Eliosa Studio legal operating entity', () => {
