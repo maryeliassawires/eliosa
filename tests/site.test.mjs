@@ -504,3 +504,18 @@ test('Secondary Also-on-Etsy links map uniquely to the 5 live direct-upload Etsy
   assert.doesNotMatch(html, /4634695441/, 'Deactivated Etsy 4-Book Bundle listing must not be linked');
   assert.match(css, /\.book-link-etsy\s*\{/, 'styles.css must define .book-link-etsy');
 });
+
+test('Footer exposes official Instagram and Facebook links safely', () => {
+  const socials = [
+    ['footerInstagramLink', 'https://www.instagram.com/eliosastudio/'],
+    ['footerFacebookLink', 'https://www.facebook.com/profile.php?id=61597043652999'],
+  ];
+  for (const [id, url] of socials) {
+    const match = html.match(new RegExp(`<a\\b[^>]*id="${id}"[^>]*>`));
+    assert.ok(match, `Missing social link #${id}`);
+    assert.ok(match[0].includes(`href="${url}"`), `Unexpected href on #${id}`);
+    assert.match(match[0], /target="_blank"/, `#${id} must open in a new tab`);
+    assert.match(match[0], /rel="noopener noreferrer"/, `#${id} must include rel="noopener noreferrer"`);
+  }
+  assert.match(css, /\.footer-social-link\s*\{/, 'styles.css must define .footer-social-link');
+});
