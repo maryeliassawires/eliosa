@@ -519,3 +519,34 @@ test('Footer exposes official Instagram and Facebook links safely', () => {
   }
   assert.match(css, /\.footer-social-link\s*\{/, 'styles.css must define .footer-social-link');
 });
+
+test('Head includes the Google tag snippet for GTM-KKVBF5JN and initializes dataLayer', () => {
+  const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
+  assert.ok(headMatch, 'index.html missing <head> element');
+  const head = headMatch[1];
+
+  const loaderMatches = head.match(
+    /<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-KKVBF5JN"><\/script>/g
+  ) || [];
+  assert.equal(loaderMatches.length, 1, 'Expected exactly one async GTM-KKVBF5JN script tag inside <head>');
+
+  const inlineMatch = head.match(
+    /<script>\s*(window\.dataLayer\s*=\s*window\.dataLayer\s*\|\|\s*\[\];\s*function gtag\(\)\{dataLayer\.push\(arguments\);\}\s*gtag\('js', new Date\(\)\);)\s*<\/script>/
+  );
+  assert.ok(inlineMatch, 'Missing inline gtag/dataLayer initialization snippet inside <head>');
+
+  const win = {};
+  const ctx = { window: win, Date };
+  Object.defineProperty(ctx, 'dataLayer', {
+    get: () => win.dataLayer,
+    set: (v) => { win.dataLayer = v; },
+    enumerable: true,
+    configurable: true,
+  });
+  vm.runInNewContext(inlineMatch[1], ctx);
+  assert.ok(Array.isArray(win.dataLayer), 'window.dataLayer should be initialized as an array');
+  assert.equal(win.dataLayer.length, 1);
+  assert.equal(win.dataLayer[0][0], 'js');
+  assert.ok(win.dataLayer[0][1] instanceof Date);
+  assert.equal(typeof ctx.gtag, 'function');
+});
