@@ -1733,6 +1733,28 @@ button {
   background: rgba(195, 148, 70, 0.06);
 }
 
+.book-link-etsy {
+  display: block;
+  text-align: center;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: rgba(179, 131, 31, 0.45);
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.book-link-etsy:hover {
+  color: var(--gold-dark);
+  text-decoration-color: var(--gold-dark);
+}
+
+.bundle-etsy-link {
+  margin-top: 9px;
+}
+
 .books-parish-note {
   text-align: center;
   font-size: 0.88rem;

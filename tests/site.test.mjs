@@ -481,3 +481,26 @@ test('Public website code and Sample Pack PDF do not expose personal email addre
   ).toString('latin1');
   assert.doesNotMatch(sampleRaw, /(?:eliosastudio|marybye)@gmail\.com|mailto:/i, 'Sample Pack PDF must not contain raw email or mailto links');
 });
+
+test('Secondary Also-on-Etsy links map uniquely to the 6 live Etsy digital listings', () => {
+  const expected = {
+    book1: 'https://www.etsy.com/listing/4634665482',
+    book2: 'https://www.etsy.com/listing/4634666377',
+    book3: 'https://www.etsy.com/listing/4634679681',
+    book4: 'https://www.etsy.com/listing/4634686519',
+    bundle3: 'https://www.etsy.com/listing/4634696300',
+    bundle4: 'https://www.etsy.com/listing/4634695441',
+  };
+  const seen = new Set();
+  for (const [key, url] of Object.entries(expected)) {
+    const tagMatch = html.match(new RegExp(`<a\\b[^>]*data-etsy-product="${key}"[^>]*>`));
+    assert.ok(tagMatch, `Missing secondary Etsy link for ${key}`);
+    const tag = tagMatch[0];
+    assert.ok(tag.includes(`href="${url}"`), `Unexpected Etsy href for ${key}: ${tag}`);
+    assert.match(tag, /target="_blank"/, `Etsy link for ${key} should open in a new tab`);
+    assert.match(tag, /rel="noopener noreferrer"/, `Etsy link for ${key} must include rel="noopener noreferrer"`);
+    seen.add(url);
+  }
+  assert.equal(seen.size, 6);
+  assert.match(css, /\.book-link-etsy\s*\{/, 'styles.css must define .book-link-etsy');
+});
