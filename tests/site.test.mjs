@@ -556,6 +556,10 @@ test('Free Orthodox Creed Calligraphy Printable section, PDF, landing page, and 
   const shareLink = html.match(/<a\b[^>]*id="creedSharePageLink"[^>]*>/);
   assert.ok(shareLink, 'Missing #creedSharePageLink anchor');
   assert.match(shareLink[0], /href="creed-printable\/"/);
+  const freeCreedSection = html.match(/id="free-creed"[\s\S]*?<\/section>/);
+  assert.ok(freeCreedSection, 'Missing #free-creed section markup');
+  assert.match(freeCreedSection[0], /Apple Pencil/i, '#free-creed should mention Apple Pencil');
+  assert.match(freeCreedSection[0], /Procreate/i, '#free-creed should mention Procreate');
 
   // Verify downloadable 4-page PDF exists, is valid %PDF-, reasonable size, and exposes zero raw emails
   const pdfPath = path.join(
@@ -575,6 +579,26 @@ test('Free Orthodox Creed Calligraphy Printable section, PDF, landing page, and 
     'Orthodox Creed Printable PDF must not expose raw email addresses'
   );
 
+  // Verify transparent 300 DPI Procreate PNG overlays exist and have valid PNG signatures + RGBA color type (6)
+  const pngSig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const procreateFiles = [
+    ['procreateTracingBtn', 'Eliosa_Studio_Orthodox_Creed_Tracing_Overlay_Procreate_300dpi.png'],
+    ['procreateBlankBtn', 'Eliosa_Studio_Orthodox_Creed_Blank_Lines_Overlay_Procreate_300dpi.png'],
+  ];
+  for (const [, filename] of procreateFiles) {
+    const pngPath = path.join(ROOT, 'assets', 'downloads', filename);
+    const pngStat = fs.statSync(pngPath);
+    assert.ok(pngStat.size > 100_000, `Procreate PNG unexpectedly small: ${filename}`);
+    assert.ok(pngStat.size < 5 * 1024 * 1024, `Procreate PNG should stay under 5 MB: ${filename}`);
+    const buf = fs.readFileSync(pngPath);
+    assert.equal(buf.subarray(0, 8).equals(pngSig), true, `Invalid PNG signature: ${filename}`);
+    // IHDR chunk starts at byte 8 (4 len + 4 'IHDR'), width@16, height@20, bitDepth@24, colorType@25 (6 = RGBA)
+    assert.equal(buf.subarray(12, 16).toString('ascii'), 'IHDR', `Missing IHDR chunk: ${filename}`);
+    assert.equal(buf.readUInt32BE(16), 2550, `Expected 2550px width (8.5in @ 300 DPI): ${filename}`);
+    assert.equal(buf.readUInt32BE(20), 3300, `Expected 3300px height (11in @ 300 DPI): ${filename}`);
+    assert.equal(buf[25], 6, `Expected RGBA color type (6) for transparent background: ${filename}`);
+  }
+
   // Verify standalone shareable landing page creed-printable/index.html
   const landingPath = path.join(ROOT, 'creed-printable', 'index.html');
   const landingHtml = fs.readFileSync(landingPath, 'utf8');
@@ -582,6 +606,23 @@ test('Free Orthodox Creed Calligraphy Printable section, PDF, landing page, and 
   assert.match(landingHtml, /property="og:image" content="https:\/\/eliosastudio\.com\/assets\/images\/creed_freebie_og\.jpg"/);
   assert.match(landingHtml, /id="creedLandingDownloadBtn"/);
   assert.match(landingHtml, /Eliosa_Studio_Orthodox_Creed_Fingerprint_Calligraphy_Free_Printable\.pdf/);
+  assert.match(landingHtml, /id="ipad-guide"/, 'Landing page must include #ipad-guide section');
+  assert.match(landingHtml, /iPad/i, 'Landing page must mention iPad');
+  assert.match(landingHtml, /Apple Pencil/i, 'Landing page must mention Apple Pencil');
+  assert.match(landingHtml, /Procreate/i, 'Landing page must mention Procreate');
+  assert.match(landingHtml, /GoodNotes/i, 'Landing page must mention GoodNotes');
+  for (const [btnId, filename] of procreateFiles) {
+    const btnMatch = landingHtml.match(new RegExp(`<a\\b[^>]*id="${btnId}"[^>]*>`));
+    assert.ok(btnMatch, `Landing page missing #${btnId}`);
+    assert.ok(
+      btnMatch[0].includes(`href="../assets/downloads/${filename}"`),
+      `#${btnId} must link to ../assets/downloads/${filename}`
+    );
+    assert.ok(
+      btnMatch[0].includes(`download="${filename}"`),
+      `#${btnId} must set download="${filename}"`
+    );
+  }
   assert.doesNotMatch(landingHtml, /(?:eliosastudio|marybye)@gmail\.com|mailto:/i, 'Landing page must not expose raw email');
 
   // Verify all local assets referenced by creed-printable/index.html exist
