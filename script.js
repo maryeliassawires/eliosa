@@ -355,6 +355,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 7b. Free 4-Page Orthodox Creed Calligraphy Fingerprint Pack Capture & Download
+  const creedFreebieForm = document.getElementById('creedFreebieForm');
+  const creedFreebieSuccess = document.getElementById('creedFreebieSuccess');
+  const creedSubmitBtn = document.getElementById('creedSubmitBtn');
+  const CREED_PDF_PATH = 'assets/downloads/Eliosa_Studio_Orthodox_Creed_Fingerprint_Calligraphy_Free_Printable.pdf';
+
+  if (creedFreebieForm) {
+    creedFreebieForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('creedName');
+      const emailInput = document.getElementById('creedEmail');
+      const firstName = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+
+      if (!firstName || !email || !email.includes('@')) {
+        if (nameInput && !firstName) nameInput.focus();
+        else if (emailInput) emailInput.focus();
+        showToast('Please enter your first name and a valid email address.');
+        return;
+      }
+
+      if (creedSubmitBtn) {
+        creedSubmitBtn.disabled = true;
+        creedSubmitBtn.innerText = 'Preparing Your PDF...';
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('emailAddress', email);
+        formData.append('entry.1545196568', firstName);
+        formData.append('entry.1322933981', email);
+        formData.append('entry.1661348622', 'Painting Kits.');
+        formData.append('entry.1783411280', '[FREE CREED PRINTABLE] Subscriber downloaded The Orthodox Creed 4-Page Calligraphy Fingerprint Pack PDF.');
+        formData.append('fvv', '1');
+        formData.append('pageHistory', '0');
+
+        fetch(GOOGLE_FORM_ACTION_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        }).catch((err) => {
+          console.warn('Creed printable signup notification:', err);
+        });
+      } catch (err) {
+        console.warn('Creed printable signup fallback:', err);
+      }
+
+      setTimeout(() => {
+        creedFreebieForm.style.display = 'none';
+        if (creedFreebieSuccess) {
+          creedFreebieSuccess.style.display = 'flex';
+        }
+        const dl = document.createElement('a');
+        dl.href = CREED_PDF_PATH;
+        dl.download = 'Eliosa_Studio_Orthodox_Creed_Fingerprint_Calligraphy_Free_Printable.pdf';
+        document.body.appendChild(dl);
+        dl.click();
+        dl.remove();
+        showToast('Your free 4-page Orthodox Creed Printable PDF download has started!');
+      }, 300);
+    });
+  }
+
   // 8. Dynamic Footer Year
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {

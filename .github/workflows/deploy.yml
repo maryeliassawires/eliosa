@@ -52,6 +52,7 @@ jobs:
           mkdir -p _site
           cp index.html styles.css script.js CNAME .nojekyll _site/
           cp -R assets _site/assets
+          cp -R creed-printable _site/creed-printable
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

@@ -257,6 +257,11 @@ test('script.js behavioral flows work with synthetic test data (nav, inquiry pre
     sampleSubmitBtn: makeEl('sampleSubmitBtn', { innerText: 'Get Free 10-Page Sample Pack' }),
     sampleName: makeEl('sampleName'),
     sampleEmail: makeEl('sampleEmail'),
+    creedFreebieForm: makeEl('creedFreebieForm'),
+    creedFreebieSuccess: makeEl('creedFreebieSuccess'),
+    creedSubmitBtn: makeEl('creedSubmitBtn', { innerText: 'Get Free Orthodox Creed Printable (4 Pages)' }),
+    creedName: makeEl('creedName'),
+    creedEmail: makeEl('creedEmail'),
     toastMsg: makeEl('toastMsg'),
     currentYear: makeEl('currentYear', { textContent: '2026' }),
   };
@@ -359,6 +364,25 @@ test('script.js behavioral flows work with synthetic test data (nav, inquiry pre
   assert.equal(createdDownloads.length, 1);
   assert.equal(createdDownloads[0].clicked, true);
   assert.match(createdDownloads[0].href, /Eliosa_Studio_Quiet_Sanctuary_Sample_Pack_10p\.pdf$/);
+
+  // 5b. Orthodox Creed Free Printable form blocks invalid email, then submits synthetic email & triggers download
+  els.creedName.value = 'Test';
+  els.creedEmail.value = 'invalid-email';
+  els.creedFreebieForm.dispatch('submit');
+  assert.equal(fetchCalls.length, 1);
+  assert.match(els.toastMsg.innerText, /valid email/i);
+
+  els.creedName.value = 'Synthetic Calligrapher';
+  els.creedEmail.value = 'calligrapher.test@example.com';
+  els.creedFreebieForm.dispatch('submit');
+  assert.equal(fetchCalls.length, 2);
+  assert.equal(fetchCalls[1].entries['emailAddress'], 'calligrapher.test@example.com');
+  assert.equal(fetchCalls[1].entries['entry.1661348622'], 'Painting Kits.');
+  assert.match(fetchCalls[1].entries['entry.1783411280'], /FREE CREED PRINTABLE/);
+  assert.equal(els.creedFreebieSuccess.style.display, 'flex');
+  assert.equal(createdDownloads.length, 2);
+  assert.equal(createdDownloads[1].clicked, true);
+  assert.match(createdDownloads[1].href, /Eliosa_Studio_Orthodox_Creed_Fingerprint_Calligraphy_Free_Printable\.pdf$/);
 
   // 6. Digital download fallback (when DIGITAL_STORE_LINKS entry is empty)
   const fallbackBook1Btn = makeEl('fallbackBook1Btn', {
@@ -518,4 +542,61 @@ test('Footer exposes official Instagram and Facebook links safely', () => {
     assert.match(match[0], /rel="noopener noreferrer"/, `#${id} must include rel="noopener noreferrer"`);
   }
   assert.match(css, /\.footer-social-link\s*\{/, 'styles.css must define .footer-social-link');
+});
+
+test('Free Orthodox Creed Calligraphy Printable section, PDF, landing page, and deploy staging are valid', () => {
+  assert.match(html, /id="free-creed"/);
+  assert.match(html, /id="creedFreebieForm"/);
+  const directLink = html.match(/<a\b[^>]*id="creedDirectDownloadLink"[^>]*>/);
+  assert.ok(directLink, 'Missing #creedDirectDownloadLink anchor');
+  assert.match(
+    directLink[0],
+    /href="assets\/downloads\/Eliosa_Studio_Orthodox_Creed_Fingerprint_Calligraphy_Free_Printable\.pdf"/
+  );
+  const shareLink = html.match(/<a\b[^>]*id="creedSharePageLink"[^>]*>/);
+  assert.ok(shareLink, 'Missing #creedSharePageLink anchor');
+  assert.match(shareLink[0], /href="creed-printable\/"/);
+
+  // Verify downloadable 4-page PDF exists, is valid %PDF-, reasonable size, and exposes zero raw emails
+  const pdfPath = path.join(
+    ROOT,
+    'assets',
+    'downloads',
+    'Eliosa_Studio_Orthodox_Creed_Fingerprint_Calligraphy_Free_Printable.pdf'
+  );
+  const stat = fs.statSync(pdfPath);
+  assert.ok(stat.size > 400_000, 'Orthodox Creed Printable PDF unexpectedly small');
+  assert.ok(stat.size < 10 * 1024 * 1024, 'Orthodox Creed Printable PDF should stay under 10 MB');
+  const raw = fs.readFileSync(pdfPath);
+  assert.equal(raw.subarray(0, 5).toString('ascii'), '%PDF-', 'Orthodox Creed Printable must be a valid PDF');
+  assert.doesNotMatch(
+    raw.toString('latin1'),
+    /(?:eliosastudio|marybye)@gmail\.com|mailto:/i,
+    'Orthodox Creed Printable PDF must not expose raw email addresses'
+  );
+
+  // Verify standalone shareable landing page creed-printable/index.html
+  const landingPath = path.join(ROOT, 'creed-printable', 'index.html');
+  const landingHtml = fs.readFileSync(landingPath, 'utf8');
+  assert.match(landingHtml, /property="og:url" content="https:\/\/eliosastudio\.com\/creed-printable\/"/);
+  assert.match(landingHtml, /property="og:image" content="https:\/\/eliosastudio\.com\/assets\/images\/creed_freebie_og\.jpg"/);
+  assert.match(landingHtml, /id="creedLandingDownloadBtn"/);
+  assert.match(landingHtml, /Eliosa_Studio_Orthodox_Creed_Fingerprint_Calligraphy_Free_Printable\.pdf/);
+  assert.doesNotMatch(landingHtml, /(?:eliosastudio|marybye)@gmail\.com|mailto:/i, 'Landing page must not expose raw email');
+
+  // Verify all local assets referenced by creed-printable/index.html exist
+  for (const m of landingHtml.matchAll(/\b(?:src|href)="(\.\.[^"]+)"/g)) {
+    const clean = decodeURIComponent(m[1].split('?')[0].split('#')[0]);
+    const resolved = path.resolve(path.dirname(landingPath), clean);
+    assert.ok(fs.existsSync(resolved) && fs.statSync(resolved).size > 0, `Broken relative asset in creed-printable: ${m[1]}`);
+  }
+
+  // Verify preview images exist
+  for (const img of ['creed_freebie_preview.jpg', 'creed_freebie_og.jpg']) {
+    const imgPath = path.join(ROOT, 'assets', 'images', img);
+    assert.ok(fs.existsSync(imgPath) && fs.statSync(imgPath).size > 30_000, `Missing or tiny preview image: ${img}`);
+  }
+
+  // Verify deploy workflow stages creed-printable/
+  assert.match(deployYml, /cp -R creed-printable _site\/creed-printable/, 'deploy.yml must stage creed-printable/ into _site/');
 });
